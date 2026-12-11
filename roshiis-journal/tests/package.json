@@ -1,0 +1,11 @@
+{
+  "name": "roshiis-journal-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:mobile": "PW_MOBILE=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.0"
+  }
+}

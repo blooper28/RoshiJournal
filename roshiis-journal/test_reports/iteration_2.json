@@ -1,0 +1,23 @@
+{
+  "iteration": 2,
+  "date": "2026-12-12",
+  "summary": "Re-verified from a clean unzip with real dependencies (yarn install, pip install, real react-router/lucide/Tailwind, real FastAPI). Found and fixed 2 real bugs plus an install blocker; everything now passes.",
+  "results": {
+    "frontend_install": { "command": "cd frontend && yarn install", "status": "pass (yarn.lock now included)" },
+    "frontend_typecheck": { "command": "cd frontend && yarn typecheck", "status": "clean" },
+    "frontend_lint": { "command": "cd frontend && yarn lint", "status": "0 errors (warnings only: shadcn/ui fast-refresh notes)" },
+    "frontend_build": { "command": "cd frontend && yarn build", "status": "pass" },
+    "frontend_unit": { "command": "cd frontend && yarn test:unit", "passed": 37, "failed": 0 },
+    "e2e_desktop": { "command": "cd tests && npx playwright test", "passed": 22, "failed": 0, "against": "real Vite dev server" },
+    "e2e_mobile": { "command": "cd tests && PW_MOBILE=1 npx playwright test", "passed": 22, "failed": 0, "against": "real Vite dev server" },
+    "backend_install": { "command": "pip install -r backend/requirements.txt", "status": "pass (after moving emergentintegrations out)" },
+    "backend_pytest": { "command": "cd backend && pytest", "passed": 11, "failed": 0, "note": "real FastAPI/uvicorn; MongoDB replaced by an in-memory mock (mongomock-motor) because no mongod was available in the sandbox" },
+    "curl_smoke": { "POST /api/status": 200, "POST /api/status {} (negative)": 422, "GET /api/status via Vite proxy": 200 }
+  },
+  "fixed_this_iteration": [
+    "requirements.txt: emergentintegrations==0.2.2 exists only on Emergent's private index, so `pip install -r requirements.txt` failed everywhere else. Moved to requirements-emergent.txt (the app never imports it).",
+    "AdminLogin.tsx: with real react-router v7, navigation runs in a transition, so after login the `isAdmin` guard redirected to /admin before navigate(from) landed — 'return to the page you asked for' never worked. The guard now redirects to the saved destination (only /admin paths, so no open redirect).",
+    "journal-core.ts: validateDraft required a `published` field the editor doesn't have — a TypeScript error that broke `yarn typecheck`/`yarn build`.",
+    "AdminDashboard.tsx: time-of-day greeting computed once (no impure Date call during render); Bookmarks.tsx unused import removed."
+  ]
+}

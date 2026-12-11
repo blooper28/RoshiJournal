@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Roshii's Journal — essays on philosophy, science, belief, behaviour and remarkable lives." />
+    <title>Roshii's Journal</title>
+    <meta name="claude:search" content="An independent essay journal with long-form essays on philosophy, science, belief, human behaviour and remarkable lives. Readers browse by category, search, bookmark essays and switch between light and dark reading themes. The look is quiet and editorial: serif headlines, warm paper tones and bronze accents, like a small literary magazine." />
+    <script>
+      // Dark by default on a reader's first visit; their own choice afterwards. Runs before first paint.
+      var dark = true; try { dark = localStorage.getItem("roshii.theme") !== "light"; } catch (e) {} if (dark) document.documentElement.classList.add("dark");
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "iteration": 1,
+  "date": "2026-12-11",
+  "summary": "All runnable checks pass. Backend live-API tests and full `yarn typecheck` must be run in the pod (dependencies were not installable in the build sandbox).",
+  "results": {
+    "frontend_unit": { "command": "cd frontend && yarn test:unit", "passed": 37, "failed": 0 },
+    "e2e_desktop": { "command": "cd tests && npx playwright test", "passed": 22, "failed": 0 },
+    "e2e_mobile": { "command": "cd tests && PW_MOBILE=1 npx playwright test", "passed": 22, "failed": 0 },
+    "backend_unit": { "command": "cd backend && pytest tests/test_dates.py", "passed": 4, "failed": 0 },
+    "backend_models": { "note": "StatusCheck/StatusCheckCreate checked directly with pydantic: aware UTC timestamps, Mongo _id ignored, empty name rejected", "status": "pass" },
+    "typecheck_core": { "note": "tsc --strict on journal-core.ts, journal-data.ts and the unit tests", "status": "clean" },
+    "syntax_all_sources": { "files": 39, "status": "pass" },
+    "backend_live_api": { "command": "cd backend && pytest", "status": "not run in sandbox (needs fastapi, motor, mongod)" },
+    "typecheck_full": { "command": "cd frontend && yarn typecheck", "status": "not run in sandbox (needs node_modules)" }
+  },
+  "e2e_environment_note": "E2E ran in Chromium against the real app source bundled with esbuild; react-router-dom, lucide-react and @tanstack/react-query were replaced by minimal stand-ins and Tailwind directives were stripped because those packages could not be installed. Re-run against the real dev server to confirm.",
+  "bugs_found_and_fixed": [
+    "Article.tsx: useMemo called after an early return (rules-of-hooks) — crash when moving between a missing and an existing essay.",
+    "AdminDashboard.tsx: useJournal() called inside JSX after an early return (rules-of-hooks).",
+    "index.css (mobile): `.article-body { font-size: 18px !important }` made the text-size buttons do nothing on phones.",
+    "index.css (mobile): the bookmarks icon was hidden and no other mobile route reached /bookmarks; now the duplicate search icon is hidden instead.",
+    "RichText.tsx: links from content (including imported backups) could use javascript: URLs; now only http(s)/mailto/relative render as links.",
+    "AdminDashboard.tsx: window.alert() for backup import replaced with an inline status message; the same file can be re-imported.",
+    "Article.tsx: 'Sample essay · for demonstration' showed on every essay; now only on samples.",
+    "JournalShell.tsx: pages kept the previous scroll position after navigation; now scroll to top (anchors excluded).",
+    "server.py: datetime.utcnow() (deprecated, naive) replaced with aware UTC; naive Mongo datetimes normalised; _id excluded; list sorted newest first; empty client_name rejected."
+  ],
+  "missing_files_written": [
+    "frontend/src/lib/journal.tsx, journal-core.ts, journal-data.ts (store, logic, sample essays)",
+    "frontend/src/pages/AdminEditor.tsx (the paste repeated AdminDashboard under this name)",
+    "frontend/src/lib/api.ts, utils.ts, queryClient.ts; components/ui/tabs.tsx",
+    "frontend config: package.json, vite.config.ts, tsconfig*.json, index.html, components.json, .oxlintrc.json",
+    "frontend/public/covers/*.svg, favicon.svg",
+    "backend/pytest.ini, .env, models/ and routers/ packages",
+    "tests/ Playwright config, helpers and specs"
+  ]
+}

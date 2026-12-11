@@ -1,0 +1,3 @@
+# Only installable inside the Emergent pod (private package index). Not used by Roshii's Journal.
+-r requirements.txt
+emergentintegrations==0.2.2

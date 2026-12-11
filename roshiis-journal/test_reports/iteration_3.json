@@ -1,0 +1,21 @@
+{
+  "iteration": 3,
+  "date": "2026-12-12",
+  "summary": "Essays now live on the server (Netlify Blobs / Cloudflare KV), owner login is checked server-side against a hash, dark theme is the default. Everything below was run in the build sandbox and passes.",
+  "results": {
+    "frontend_typecheck": { "command": "cd frontend && yarn typecheck", "status": "clean" },
+    "frontend_lint": { "command": "cd frontend && yarn lint", "status": "0 errors (fast-refresh warnings only)" },
+    "frontend_build": { "command": "yarn build / yarn build:static", "status": "pass" },
+    "unit_tests": { "command": "cd frontend && yarn test:unit", "passed": 55, "failed": 0, "covers": "37 app logic + 18 API (hash login, sessions, CSRF, validation, drafts private, publish visible to readers)" },
+    "e2e_desktop": { "command": "cd tests && npx playwright test", "passed": 26, "failed": 0, "against": "yarn dev (real API code, file store)" },
+    "e2e_mobile": { "command": "cd tests && PW_MOBILE=1 npx playwright test", "passed": 26, "failed": 0 },
+    "cloudflare_runtime": { "how": "wrangler pages dev dist --kv JOURNAL_KV (workerd + local KV)", "api_checks_passed": 15, "failed": 0, "browser_pass": "owner publishes in UI → separate visitor finds, reads and reloads it; no page errors" },
+    "netlify_runtime": { "how": "netlify functions:serve (Netlify function runtime + local Blobs)", "api_checks_passed": 13, "failed": 0, "not_run": "static-site redirects (netlify serve needs an edge-functions download blocked in the sandbox)" },
+    "secrets_scan": { "status": "no owner password or hash in dist/ or any script the browser loads (also an e2e test)" },
+    "backend_pytest": { "command": "cd backend && pytest", "passed": 11, "failed": 0, "note": "MongoDB replaced by an in-memory mock in the sandbox" }
+  },
+  "found_and_fixed_during_testing": [
+    "journal-core.ts still contained the old plain-text owner login, which the browser downloads — removed (caught by the new 'never reach the browser' e2e test).",
+    "DELETE requests (no body) were rejected with 415 by the API's JSON check — JSON is now required only for requests with a body; the same-origin check still applies to all changes."
+  ]
+}

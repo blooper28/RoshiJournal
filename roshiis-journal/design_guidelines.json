@@ -1,0 +1,19 @@
+{
+  "name": "Roshii's Journal",
+  "mood": "quiet, editorial, paper-and-ink; generous whitespace, thin rules, serif display type",
+  "fonts": {
+    "display": "Playfair Display Variable",
+    "body": "Lora Variable",
+    "ui": "Geist Variable"
+  },
+  "colors": {
+    "light": { "paper": "#fbf9f4", "paperSecondary": "#f3efe6", "ink": "#1a1816", "inkSecondary": "#4a4641", "inkMuted": "#7b756d", "bronze": "#a36a3b" },
+    "dark": { "paper": "#141210", "paperSecondary": "#1c1916", "ink": "#f5f2eb", "inkSecondary": "#bdb7ab", "inkMuted": "#857e73", "bronze": "#d4986a" },
+    "danger": "#a33e2d",
+    "categoryAccents": { "philosophy": "#a36a3b", "science": "#4f7a6a", "religion": "#7a5c8e", "behaviour": "#9a5b4c", "people": "#5a6f8f" }
+  },
+  "radius": 0,
+  "kicker": "uppercase, 10px, letter-spacing .19em, bronze",
+  "breakpoints": { "tablet": 900, "mobile": 680 },
+  "theme": "class 'dark' on <html>; dark on a reader's first visit, then their own choice (localStorage); never follows the OS setting"
+}
